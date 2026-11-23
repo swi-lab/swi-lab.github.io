@@ -1,6 +1,6 @@
 ## Prospective students
 
-**Please submit the [Prospective Student Interest Form](https://docs.google.com/forms/d/e/1FAIpQLSevkyzei9QM-D7Be4mz1CaxUYGuBLt6in83I0SM3M6e8V-Q2Q/viewform) instead of emailing Jiayun Wang directly.** All inquiries about joining the lab are reviewed through this form.
+**Please submit the [Prospective Student Interest Form](https://docs.google.com/forms/d/e/1FAIpQLSevkyzei9QM-D7Be4mz1CaxUYGuBLt6in83I0SM3M6e8V-Q2Q/viewform) instead of emailing Jiayun Wang directly.** Such emails sent directly to my inbox will not be replied to.
 
 - **PhD applicants.** Apply through [Georgia Tech graduate admissions](https://grad.gatech.edu/admissions) and name Jiayun Wang as a potential advisor in your statement of purpose. Note that we typically accept students from CSE, CS and ML programs. You are also welcome to submit the [interest form](https://docs.google.com/forms/d/e/1FAIpQLSevkyzei9QM-D7Be4mz1CaxUYGuBLt6in83I0SM3M6e8V-Q2Q/viewform).
 - **Georgia Tech graduate and undergraduate students.** Submit the [interest form](https://docs.google.com/forms/d/e/1FAIpQLSevkyzei9QM-D7Be4mz1CaxUYGuBLt6in83I0SM3M6e8V-Q2Q/viewform) with your research interests, CV and (unofficial) transcript. A commitment of at least six months and a goal to publish are required. Students from computing/computer science and other disciplines are welcome. We will follow up when your interests align with a project in the lab. We could also provide research course credits.
