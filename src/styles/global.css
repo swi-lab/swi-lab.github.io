@@ -251,6 +251,7 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.4; }
 .course-schedule .is-project .course-kind { border-color: var(--gold); color: var(--gold); }
 .course-schedule .is-none td { font-style: italic; }
 .course-meeting-note { display: block; margin-top: 4px; font-size: 13px; color: var(--gold); }
+.course-background { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
 
 /* Join */
 .join-content { max-width: 860px; }

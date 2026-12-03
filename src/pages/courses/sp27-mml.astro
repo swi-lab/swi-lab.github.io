@@ -39,12 +39,22 @@ const sessionPlan = [
   { minutes: 5, part: 'Instructor synthesis', detail: '' },
 ];
 
+const reviewFormat = [
+  { component: 'Summary', prompt: 'What problem does the paper address, and what is its main contribution?' },
+  { component: 'Technical approach', prompt: 'What is the key technical idea? How does it work?' },
+  { component: 'Strengths', prompt: 'What makes the approach interesting or effective?' },
+  { component: 'Limitations', prompt: 'What are the weaknesses, assumptions, or missing experiments?' },
+  { component: 'Discussion question', prompt: 'What is one interesting question you would raise during the presentation?' },
+  { component: 'Paper-specific question', prompt: 'Answer the question posted for this paper.' },
+];
+
 type Paper = { title: string; url: string };
 type Meeting = {
   date: string;
-  kind: 'lecture' | 'papers' | 'project' | 'none';
+  kind: 'lecture' | 'papers' | 'guest' | 'project' | 'none';
   topic: string;
   papers?: [Paper, Paper]; // [foundational, frontier]
+  background?: Paper[]; // optional reading, not presented
   note?: string;
 };
 type Week = { label: string; theme: string; meetings: Meeting[] };
@@ -64,37 +74,37 @@ const schedule: Week[] = [
     { date: 'Mon Jan 25', kind: 'lecture', topic: 'Self-supervised, masked/contrastive objectives and cross-modal alignment', note: 'Final instructor-led session' },
     { date: 'Wed Jan 27', kind: 'papers', topic: 'Cross-modal alignment', papers: [arxiv('CLIP', '2103.00020'), arxiv('ImageBind', '2305.05665')], note: 'First student paper session; team, topic and presentation preferences due' },
   ] },
-  { label: 'Week 4', theme: 'Cross-modal fusion, robustness, and generative foundations', meetings: [
+  { label: 'Week 4', theme: 'Cross-modal fusion and multimodal LLMs', meetings: [
     { date: 'Mon Feb 1', kind: 'papers', topic: 'Fusion and missing modalities', papers: [arxiv('MulT', '1906.00295'), arxiv('Predicting Missing Modalities with Foundation Models', '2506.03530')] },
-    { date: 'Wed Feb 3', kind: 'papers', topic: 'Latent-variable multimodal modeling', papers: [arxiv('Auto-Encoding Variational Bayes', '1312.6114'), arxiv('Multimodal Generative Models for Scalable Weakly-Supervised Learning', '1802.05335')], note: 'Project proposal due Fri Feb 5' },
+    { date: 'Wed Feb 3', kind: 'papers', topic: 'Multimodal LLMs: connecting vision encoders to language models', papers: [arxiv('LLaVA: Visual Instruction Tuning', '2304.08485'), arxiv('Molmo and PixMo', '2409.17146')], note: 'Project proposal due Fri Feb 5' },
   ] },
-  { label: 'Week 5', theme: 'Autoregressive and token-based generation', meetings: [
-    { date: 'Mon Feb 8', kind: 'papers', topic: 'Tokenization and autoregressive generation', papers: [arxiv('VQ-VAE', '1711.00937'), arxiv('Taming Transformers', '2012.09841')] },
-    { date: 'Wed Feb 10', kind: 'papers', topic: 'Hierarchical image generation', papers: [arxiv('Taming Transformers', '2012.09841'), arxiv('VAR', '2404.02905')] },
+  { label: 'Week 5', theme: 'Latent-variable and token-based generation', meetings: [
+    { date: 'Mon Feb 8', kind: 'papers', topic: 'Latent-variable multimodal modeling', papers: [arxiv('Auto-Encoding Variational Bayes', '1312.6114'), arxiv('Multimodal Generative Models for Scalable Weakly-Supervised Learning', '1802.05335')] },
+    { date: 'Wed Feb 10', kind: 'papers', topic: 'Visual tokenization and autoregressive generation', papers: [arxiv('VQ-VAE', '1711.00937'), arxiv('MAGVIT-v2', '2310.05737')] },
   ] },
-  { label: 'Week 6', theme: 'Diffusion and score-based generative modeling', meetings: [
-    { date: 'Mon Feb 15', kind: 'papers', topic: 'Diffusion objectives and backbones', papers: [arxiv('DDPM', '2006.11239'), arxiv('Diffusion Transformers (DiT)', '2212.09748')] },
-    { date: 'Wed Feb 17', kind: 'papers', topic: 'Latent diffusion at scale', papers: [arxiv('Latent Diffusion Models', '2112.10752'), arxiv('SDXL', '2307.01952')] },
+  { label: 'Week 6', theme: 'Autoregressive and diffusion generation', meetings: [
+    { date: 'Mon Feb 15', kind: 'papers', topic: 'Hierarchical and multi-scale autoregressive generation', papers: [arxiv('Taming Transformers', '2012.09841'), arxiv('VAR', '2404.02905')] },
+    { date: 'Wed Feb 17', kind: 'papers', topic: 'Diffusion models: objectives, backbones, and latent space', papers: [arxiv('DDPM', '2006.11239'), arxiv('Diffusion Transformers (DiT)', '2212.09748')], background: [arxiv('Latent Diffusion Models', '2112.10752'), arxiv('REPA', '2410.06940')] },
   ] },
-  { label: 'Week 7', theme: 'Continuous flow matching and stochastic interpolants', meetings: [
-    { date: 'Mon Feb 22', kind: 'papers', topic: 'Continuous-time generative models', papers: [arxiv('Neural Ordinary Differential Equations', '1806.07366'), arxiv('Flow Matching for Generative Modeling', '2210.02747')] },
-    { date: 'Wed Feb 24', kind: 'papers', topic: 'Interpolants and rectified flow', papers: [arxiv('Stochastic Interpolants', '2303.08797'), arxiv('Scaling Rectified Flow Transformers', '2403.03206')] },
+  { label: 'Week 7', theme: 'Continuous and discrete flow matching', meetings: [
+    { date: 'Mon Feb 22', kind: 'papers', topic: 'Flow matching and rectified flow', papers: [arxiv('Flow Matching for Generative Modeling', '2210.02747'), arxiv('Scaling Rectified Flow Transformers', '2403.03206')], background: [arxiv('Neural Ordinary Differential Equations', '1806.07366'), arxiv('Stochastic Interpolants', '2303.08797')] },
+    { date: 'Wed Feb 24', kind: 'papers', topic: 'Discrete diffusion and discrete flow', papers: [arxiv('D3PM', '2107.03006'), arxiv('Flow Matching with General Discrete Paths', '2412.03487')] },
   ] },
-  { label: 'Week 8', theme: 'Discrete generative models and project midterm', meetings: [
-    { date: 'Mon Mar 1', kind: 'papers', topic: 'Discrete diffusion and discrete flow', papers: [arxiv('D3PM', '2107.03006'), arxiv('Flow Matching with General Discrete Paths', '2412.03487')] },
+  { label: 'Week 8', theme: 'Conditional generation, inverse problems, and project midterm', meetings: [
+    { date: 'Mon Mar 1', kind: 'papers', topic: 'Conditional generation and inverse problems', papers: [arxiv('Classifier-Free Diffusion Guidance', '2207.12598'), arxiv('Diffusion Posterior Sampling', '2209.14687')], background: [arxiv('ControlNet', '2302.05543'), arxiv('Denoising Diffusion Restoration Models (DDRM)', '2201.11793')] },
     { date: 'Wed Mar 3', kind: 'project', topic: 'Midterm project presentations (entire session)', note: 'Written midterm report due Fri Mar 5' },
   ] },
   { label: 'Mar 8–12', theme: 'Spring Break', meetings: [
     { date: 'Mon Mar 8', kind: 'none', topic: 'No class' },
     { date: 'Wed Mar 10', kind: 'none', topic: 'No class' },
   ] },
-  { label: 'Week 9', theme: 'Conditional generation and inverse problems', meetings: [
-    { date: 'Mon Mar 15', kind: 'papers', topic: 'Conditional guidance and control', papers: [arxiv('Classifier-Free Diffusion Guidance', '2207.12598'), arxiv('ControlNet', '2302.05543')] },
-    { date: 'Wed Mar 17', kind: 'papers', topic: 'Inverse problems and posterior sampling', papers: [arxiv('Denoising Diffusion Restoration Models (DDRM)', '2201.11793'), arxiv('Diffusion Posterior Sampling', '2209.14687')] },
+  { label: 'Week 9', theme: 'Unified multimodal generation and world models', meetings: [
+    { date: 'Mon Mar 15', kind: 'papers', topic: 'Unified image-text generation', papers: [arxiv('Chameleon', '2405.09818'), arxiv('Transfusion', '2408.11039')] },
+    { date: 'Wed Mar 17', kind: 'papers', topic: 'World models and action-conditioned generation', papers: [arxiv('World Models', '1803.10122'), arxiv('Genie: Generative Interactive Environments', '2402.15391')], note: 'Contrast latent predictive world models with generative interactive environments: model-based planning, need for action data, and long-horizon consistency' },
   ] },
-  { label: 'Week 10', theme: 'Unified multimodal generation and world models', meetings: [
-    { date: 'Mon Mar 22', kind: 'papers', topic: 'Unified image-text generation', papers: [arxiv('Chameleon', '2405.09818'), arxiv('Transfusion', '2408.11039')] },
-    { date: 'Wed Mar 24', kind: 'papers', topic: 'World models and action-conditioned generation', papers: [arxiv('World Models', '1803.10122'), arxiv('Genie: Generative Interactive Environments', '2402.15391')], note: 'Contrast latent predictive world models with generative interactive environments: model-based planning, need for action data, and long-horizon consistency' },
+  { label: 'Week 10', theme: 'Multimodal agents: computer use and embodied agents', meetings: [
+    { date: 'Mon Mar 22', kind: 'papers', topic: 'Agent loop, tools, and computer use', papers: [arxiv('ReAct', '2210.03629'), arxiv('UI-TARS', '2501.12326')], background: [arxiv('OSWorld', '2404.07972'), { title: 'MARS', url: 'https://research.google/pubs/mars-modular-agent-with-reflective-search-for-automated-ai-research/' }] },
+    { date: 'Wed Mar 24', kind: 'papers', topic: 'Embodied agents: vision-language-action models', papers: [arxiv('RT-2', '2307.15818'), arxiv('π0', '2410.24164')] },
   ] },
   { label: 'Week 11', theme: 'Inductive biases: geometry and physical structure', meetings: [
     { date: 'Mon Mar 29', kind: 'papers', topic: 'Physical inductive biases', papers: [arxiv('Physics-Informed Deep Learning', '1711.10561'), arxiv('Physics-Informed Diffusion Models', '2403.14404')] },
@@ -102,11 +112,11 @@ const schedule: Week[] = [
   ] },
   { label: 'Week 12', theme: 'Scientific and biomedical ML: neural operators and applications', meetings: [
     { date: 'Mon Apr 5', kind: 'papers', topic: 'Neural operators for scientific fields', papers: [arxiv('Fourier Neural Operator', '2010.08895'), arxiv('Geo-FNO', '2207.05209')] },
-    { date: 'Wed Apr 7', kind: 'papers', topic: 'Scientific and biomedical multimodal models', papers: [arxiv('Towards Generalist Biomedical AI', '2307.14334'), arxiv('Capabilities of Gemini Models in Medicine (Med-Gemini)', '2404.18416')] },
+    { date: 'Wed Apr 7', kind: 'papers', topic: 'Scientific and biomedical multimodal models', papers: [arxiv('Towards Generalist Biomedical AI', '2307.14334'), arxiv('Capabilities of Gemini Models in Medicine (Med-Gemini)', '2404.18416')], note: 'Last student paper session; final-project logistics' },
   ] },
-  { label: 'Week 13', theme: 'Multimodal agents: foundations, self-improvement, and embodied applications', meetings: [
-    { date: 'Mon Apr 12', kind: 'papers', topic: 'Agent loop, tools, and self-improvement', papers: [arxiv('ReAct', '2210.03629'), { title: 'MARS', url: 'https://research.google/pubs/mars-modular-agent-with-reflective-search-for-automated-ai-research/' }] },
-    { date: 'Wed Apr 14', kind: 'papers', topic: 'Computer-use agents and embodied agents', papers: [arxiv('OSWorld', '2404.07972'), arxiv('UI-TARS', '2501.12326')], note: 'Robotic vision-language-action agents (e.g., OpenVLA) covered in the overview; final-project logistics' },
+  { label: 'Week 13', theme: 'Guest lectures', meetings: [
+    { date: 'Mon Apr 12', kind: 'guest', topic: 'Multi-agent learning — Laixi Shi', note: 'Speaker joins remotely; class meets in Skiles 202 as usual' },
+    { date: 'Wed Apr 14', kind: 'guest', topic: '3D vision — Zezhou Cheng', note: 'Speaker joins remotely; class meets in Skiles 202 as usual' },
   ] },
   { label: 'Week 14', theme: 'Final research project presentations', meetings: [
     { date: 'Mon Apr 19', kind: 'project', topic: 'Final presentations, session I' },
@@ -121,7 +131,7 @@ const schedule: Week[] = [
   ] },
 ];
 
-const kindLabel = { lecture: 'Lecture', papers: 'Papers', project: 'Project', none: '' };
+const kindLabel = { lecture: 'Lecture', papers: 'Papers', guest: 'Guest lecture', project: 'Project', none: '' };
 
 const grading = [
   { component: 'Participation and discussion', weight: 15, detail: 'Prepared engagement, critical questions, constructive peer feedback (not attendance alone)' },
@@ -211,7 +221,8 @@ const sections = [
         <h2 id="format-heading">Format</h2>
         <ul class="course-list-text">
           <li><strong>Weeks 1–3: instructor-led foundations.</strong> Core concepts, expectations, and how to critically read and present papers. Students sign up for presentation topics and form project teams. Monday, Jan 25 is the final instructor-led session; Wednesday, Jan 27 is the first student-led paper session.</li>
-          <li><strong>Weeks 4–13: student-led paper sessions</strong> on both Monday and Wednesday, except Wednesday, Mar 3 (midterm project presentations). Students explain the methods, derivations, evidence, and related work; the instructor moderates, adds context or corrections, and synthesizes key lessons. Unfilled slots, although unlikely, will be taught by the instructor or TA.</li>
+          <li><strong>Wed Jan 27 – Wed Apr 7: student-led paper sessions</strong> on both Monday and Wednesday, except Wednesday, Mar 3 (midterm project presentations). Students explain the methods, derivations, evidence, and related work; the instructor moderates, adds context or corrections, and synthesizes key lessons. Unfilled slots, although unlikely, will be taught by the instructor or TA.</li>
+          <li><strong>Week 13: guest lectures</strong> on multi-agent learning (Laixi Shi) and 3D vision (Zezhou Cheng).</li>
           <li><strong>Readings:</strong> each student-led session assigns exactly two papers, one foundational and one frontier. Presenters study and explain both; everyone else prepares the comparison for discussion.</li>
           <li><strong>Weekly paper reviews:</strong> every student submits a short critical review of the assigned papers each week. Reviews are mandatory; the lowest three review scores are dropped.</li>
           <li><strong>Presentations:</strong> one or two students lead each session, and every student presents at least once. Presenters must explicitly compare the two papers rather than deliver two disconnected summaries.</li>
@@ -221,6 +232,16 @@ const sections = [
           {sessionPlan.map(step => <li><span>{step.minutes} min</span><span><strong>{step.part}</strong>{step.detail && <> — {step.detail}</>}</span></li>)}
         </ol>
         <p class="course-note">This is a suggested allocation, not a rigid slide-by-slide schedule.</p>
+        <h3>Recommended weekly paper review format</h3>
+        <p class="course-text">Reviews are graded for completion only. They are screened, and points are deducted if a review is very short or clearly shows that the papers were not read.</p>
+        <div class="course-table-wrap">
+          <table class="course-table">
+            <thead><tr><th scope="col">Component</th><th scope="col">What students should address</th></tr></thead>
+            <tbody>
+              {reviewFormat.map((item, i) => <tr><td><strong>{i + 1}. {item.component}</strong></td><td>{item.prompt}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="schedule" class="course-section section-anchor" aria-labelledby="schedule-heading">
@@ -238,6 +259,7 @@ const sections = [
                     <td colspan={meeting.papers ? 1 : 3}>
                       {kindLabel[meeting.kind] && <span class="course-kind">{kindLabel[meeting.kind]}</span>}
                       {meeting.topic}
+                      {meeting.background && <span class="course-background">Background (optional): {meeting.background.map((paper, i) => <>{i > 0 && ', '}<a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title}</a></>)}</span>}
                       {meeting.note && <span class="course-meeting-note">{meeting.note}</span>}
                     </td>
                     {meeting.papers && meeting.papers.map(paper => <td><a href={paper.url} target="_blank" rel="noopener noreferrer">{paper.title}</a></td>)}
