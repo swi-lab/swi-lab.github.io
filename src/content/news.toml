@@ -6,12 +6,12 @@
 [2026-08-welcome-phd1]
 date = "2026-08"
 text = "Welcome Xinsong Feng as our new PhD student!"
-url = "/people/"
+url = "https://xfeng01.github.io/"
 
 [2026-08-welcome-phd2]
 date = "2026-08"
 text = "Welcome Wentao Zhou as our new PhD student!"
-url = "/people/"
+url = "https://zwt.zip/"
 
 [2026-09-i2i-workshop]
 date = "2026-09"
@@ -22,3 +22,8 @@ url = "https://cai2r.net/training/i2i-workshop/"
 date = "2026-10"
 text = "3 papers accepted to NeurIPS 2026!"
 url = "https://arxiv.org/abs/2605.21611"
+
+[2026-12-neurips]
+date = "2026-12"
+text = "We will attend NeurIPS Atlanta and look forward to chats."
+url = "/people/"
