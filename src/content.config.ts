@@ -3,6 +3,10 @@ import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob, file } from 'astro/loaders';
 
+// Emails render as plain text (no mailto links). Georgia Tech addresses must be written out
+// ("name at gatech dot edu") so no @gatech.edu address appears on the site, to deter scraping.
+const spelledOutEmail = z.string().refine(value => !/@[\w.-]*gatech\.edu/i.test(value), 'write Georgia Tech emails as "name at gatech dot edu", without @');
+
 // Site-wide settings: src/content/site.toml, a single [site] table.
 // `logo` is a path relative to site.toml, e.g. "../assets/logo.png"; the build resizes it.
 const site = defineCollection({
@@ -15,7 +19,7 @@ const site = defineCollection({
     universityUrl: z.string(),
     logo: image(),
     description: z.string(),
-    email: z.string(),
+    email: spelledOutEmail,
     pi: z.string(),
   }),
 });
@@ -63,7 +67,7 @@ const members = defineCollection({
   schema: ({ image }) => z.object({
     name: z.string(),
     role: z.string(),
-    email: z.string().optional(),
+    email: spelledOutEmail.optional(),
     order: z.number().optional(),
     bio: z.string().optional(),
     interests: z.string().optional(),

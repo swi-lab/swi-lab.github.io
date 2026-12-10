@@ -3,6 +3,7 @@
 # Researchers, PhD Students, Master’s Students, ...). Within a role, members are
 # sorted by the optional `order` number, then by name.
 # Optional fields: order, bio, interests, image, url (personal site; links the member's name).
+# email is shown as plain text; write Georgia Tech addresses as "name at gatech dot edu" (no @), to deter scraping.
 # Portraits go in src/assets/people/ and are referenced as ../assets/people/<file>;
 # the build crops them to 4:5 and resizes them, so any reasonably sized photo works.
 # Each bio entry uses two lines: title or degree + program, then school, institution and years. Separate entries with a blank line.
@@ -13,7 +14,7 @@
 [jiayun-wang]
 name = "Jiayun Wang"
 role = "Principal Investigator"
-email = "pjwang@gatech.edu"
+email = "pjwang at gatech dot edu"
 # Position confirmed by the lab (2026); interests from the lab overview.
 image = "../assets/people/jiayun-wang.jpg"
 url = "https://pwang.pw/"
@@ -27,7 +28,7 @@ interests = "Generative models, world models, agentic systems, inverse problems,
 name = "Xinsong Feng"
 role = "PhD Students"
 order = 1
-email = "xsfeng@gatech.edu"
+email = "xsfeng at gatech dot edu"
 # Profile and photo: https://xfeng01.github.io/ (matching Georgia Tech email).
 image = "../assets/people/xinsong-feng.jpg"
 url = "https://xfeng01.github.io/"
@@ -41,7 +42,7 @@ interests = "Diffusion language models, agents, RL."
 name = "Wentao Zhou"
 role = "PhD Students"
 order = 2
-email = "wentao@gatech.edu"
+email = "wentao at gatech dot edu"
 image = "../assets/people/wentao-zhou.jpeg"
 url = "https://zwt.zip/"
 bio = """

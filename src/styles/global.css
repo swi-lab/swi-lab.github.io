@@ -165,8 +165,7 @@ h3 { font-size: 19px; font-weight: 600; line-height: 1.4; }
 .member-interests dt { font-size: 13px; font-weight: 500; line-height: 1.6; }
 .member-interests dd { margin: 4px 0 0; font-size: 14px; line-height: 1.7; color: var(--muted); }
 .member-bio, .member-interests dd { overflow-wrap: anywhere; }
-.member-email { display: inline-block; font-size: 14px; line-height: 1.6; color: var(--gold); margin-top: 8px; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--gold-light); text-underline-offset: 3px; }
-.member-email:hover { color: var(--ink); }
+.member-email { display: inline-block; font-size: 14px; line-height: 1.6; color: var(--muted); margin-top: 8px; overflow-wrap: anywhere; }
 .alumni-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; }
 .alum h3 { font-size: 18px; font-weight: 500; }
 .alum h3 a:hover { color: var(--gold); }
