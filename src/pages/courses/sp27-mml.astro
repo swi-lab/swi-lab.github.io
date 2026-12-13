@@ -19,7 +19,9 @@ const logistics = [
   { label: 'Location', value: 'Skiles 202' },
   { label: 'Office hours', value: 'Wednesday after class' },
   { label: 'CRN', value: '35844 · 3 credit hours' },
-  { label: 'Course forum', value: 'TBA' },
+  { label: 'Course forum', value: 'Piazza (link TBA)' },
+  { label: 'Announcements', value: 'Canvas' },
+  { label: 'Submissions', value: 'Gradescope' },
 ];
 
 const objectives = [
@@ -32,11 +34,12 @@ const objectives = [
 ];
 
 const sessionPlan = [
+  { minutes: 5, part: 'Announcements', detail: '' },
   { minutes: 10, part: 'Big-picture overview', detail: 'problem, motivation, history, and where the two papers fit' },
   { minutes: 15, part: 'Foundational paper', detail: 'core idea and technical method' },
   { minutes: 25, part: 'Frontier paper', detail: 'what is new, method, experiments, limitations' },
-  { minutes: 20, part: 'Comparison and class discussion', detail: '' },
-  { minutes: 5, part: 'Instructor synthesis', detail: '' },
+  { minutes: 10, part: 'Comparison of the two papers', detail: '' },
+  { minutes: 10, part: 'Q&A and instructor synthesis', detail: '' },
 ];
 
 const reviewFormat = [
@@ -63,16 +66,16 @@ const arxiv = (title: string, id: string): Paper => ({ title, url: `https://arxi
 
 const schedule: Week[] = [
   { label: 'Week 1', theme: 'Foundations: Transformers and modality encoders', meetings: [
-    { date: 'Mon Jan 11', kind: 'lecture', topic: 'Course introduction, attention, Transformer basics' },
+    { date: 'Mon Jan 11', kind: 'lecture', topic: 'Course introduction, attention, Transformer basics', note: 'Paper sign-ups open' },
     { date: 'Wed Jan 13', kind: 'lecture', topic: 'Image/video/signal encoders, tokenization, positional and spatiotemporal embeddings; project examples' },
   ] },
   { label: 'Week 2', theme: 'Multimodal inputs and representation foundations', meetings: [
     { date: 'Mon Jan 18', kind: 'none', topic: 'No class (MLK Day)' },
-    { date: 'Wed Jan 20', kind: 'lecture', topic: 'Paired/unpaired multimodal data, representation objectives, how to critique and present research papers', note: 'Paper sign-ups open' },
+    { date: 'Wed Jan 20', kind: 'lecture', topic: 'Paired/unpaired multimodal data, representation objectives, how to critique and present research papers', note: 'Paper sign-ups due Fri Jan 22, 5 pm ET' },
   ] },
   { label: 'Week 3', theme: 'Representation learning and alignment', meetings: [
     { date: 'Mon Jan 25', kind: 'lecture', topic: 'Self-supervised, masked/contrastive objectives and cross-modal alignment', note: 'Final instructor-led session' },
-    { date: 'Wed Jan 27', kind: 'papers', topic: 'Cross-modal alignment', papers: [arxiv('CLIP', '2103.00020'), arxiv('ImageBind', '2305.05665')], note: 'First student paper session; team, topic and presentation preferences due' },
+    { date: 'Wed Jan 27', kind: 'papers', topic: 'Cross-modal alignment', papers: [arxiv('CLIP', '2103.00020'), arxiv('ImageBind', '2305.05665')], note: 'First student paper session; project team and topic due' },
   ] },
   { label: 'Week 4', theme: 'Cross-modal fusion and multimodal LLMs', meetings: [
     { date: 'Mon Feb 1', kind: 'papers', topic: 'Fusion and missing modalities', papers: [arxiv('MulT', '1906.00295'), arxiv('Predicting Missing Modalities with Foundation Models', '2506.03530')] },
@@ -92,7 +95,7 @@ const schedule: Week[] = [
   ] },
   { label: 'Week 8', theme: 'Conditional generation, inverse problems, and project midterm', meetings: [
     { date: 'Mon Mar 1', kind: 'papers', topic: 'Conditional generation and inverse problems', papers: [arxiv('Classifier-Free Diffusion Guidance', '2207.12598'), arxiv('Diffusion Posterior Sampling', '2209.14687')], background: [arxiv('ControlNet', '2302.05543'), arxiv('Denoising Diffusion Restoration Models (DDRM)', '2201.11793')] },
-    { date: 'Wed Mar 3', kind: 'project', topic: 'Midterm project presentations (entire session)', note: 'Written midterm report due Fri Mar 5' },
+    { date: 'Wed Mar 3', kind: 'project', topic: 'Midterm project presentations (entire session)' },
   ] },
   { label: 'Mar 8–12', theme: 'Spring Break', meetings: [
     { date: 'Mon Mar 8', kind: 'none', topic: 'No class' },
@@ -134,20 +137,19 @@ const schedule: Week[] = [
 const kindLabel = { lecture: 'Lecture', papers: 'Papers', guest: 'Guest lecture', project: 'Project', none: '' };
 
 const grading = [
-  { component: 'Participation and discussion', weight: 15, detail: 'Prepared engagement, critical questions, constructive peer feedback (not attendance alone)' },
-  { component: 'Weekly paper reviews', weight: 20, detail: 'Mandatory short critical review of the assigned paper pairs each week: foundational contribution, frontier advance, evidence, limitations. The lowest three review scores are dropped' },
+  { component: 'Participation and discussion', weight: 15, detail: 'Prepared engagement, critical questions, constructive peer feedback, and weekly attendance (see Policies)' },
+  { component: 'Weekly paper reviews', weight: 20, detail: 'Short review of the assigned papers, due each Friday at 5 pm ET (not required in a week you present); graded for completion using the recommended format. The lowest three review scores are dropped' },
   { component: 'Paper presentation', weight: 15, detail: 'Big-picture overview, foundational paper, frontier paper, and a direct comparison (usually presented in pairs); evaluated on depth, synthesis, clarity and discussion leadership' },
-  { component: 'Semester team project', weight: 50, detail: 'Proposal 5%; midterm presentation and report 5%; final presentation 10%; final report and reproducibility 30%' },
+  { component: 'Semester team project', weight: 50, detail: 'Proposal 5%; midterm presentation 5%; final presentation 10%; final report and reproducibility 30%' },
 ];
 
 const milestones = [
   { name: 'Team formation and topic', date: 'Wed Jan 27', weight: 'Ungraded', detail: 'Team roster (normally 3–4), question/topic, preliminary dataset and model plan' },
-  { name: 'Project proposal', date: 'Fri Feb 5', weight: '5%', detail: '1–2 pages: motivation, hypothesis, related work, datasets, baselines, evaluation plan, realistic compute and risks' },
-  { name: 'Midterm project presentation', date: 'Wed Mar 3, in class', weight: '2.5%', detail: 'Working baseline, preliminary evidence, obstacles, next experiments; about 5 minutes plus 1–2 minutes of questions per team' },
-  { name: 'Midterm progress report', date: 'Fri Mar 5', weight: '2.5%', detail: '~2–3 pages: method, reproducible preliminary results, error analysis, remaining plan' },
-  { name: 'Draft results check-in', date: 'Fri Apr 16', weight: 'Ungraded', detail: 'Optional project clinic: plots or tables and presentation outline' },
+  { name: 'Project proposal', date: 'Fri Feb 5', weight: '5%', detail: '1–2 pages: motivation, hypothesis, related work, datasets, baselines, evaluation plan, realistic compute and risks. Graded with written feedback within one week of submission; if the feedback asks for changes, your team must meet with the TA during office hours' },
+  { name: 'Midterm project presentation', date: 'Wed Mar 3, in class', weight: '5%', detail: 'Working baseline, preliminary evidence, obstacles, next experiments; about 5 minutes plus 1–2 minutes of questions per team' },
+  { name: 'Draft results check-in', date: 'Office hours, Weeks 10–11 (Mar 24 / Mar 31)', weight: 'Ungraded', detail: 'Project check-in: plots or tables and presentation outline' },
   { name: 'Final project presentation', date: 'Mon Apr 19 / Wed Apr 21', weight: '10%', detail: 'One assigned in-class slot per team: method, quantitative evidence, limitations, team contributions' },
-  { name: 'Final report and reproducibility', date: 'Official final-assessment slot (TBD)', weight: '30%', detail: 'Conference-style report: comparisons/ablations or error analysis, code/data setup, limitations, contribution statement' },
+  { name: 'Final report and reproducibility', date: 'Official final-assessment slot (TBD)', weight: '30%', detail: 'Conference-style report using the NeurIPS template and formatting guidelines: comparisons/ablations or error analysis, code/data setup, limitations, contribution statement' },
 ];
 
 const projectIdeas = [
@@ -220,20 +222,20 @@ const sections = [
       <section id="format" class="course-section section-anchor" aria-labelledby="format-heading">
         <h2 id="format-heading">Format</h2>
         <ul class="course-list-text">
-          <li><strong>Weeks 1–3: instructor-led foundations.</strong> Core concepts, expectations, and how to critically read and present papers. Students sign up for presentation topics and form project teams. Monday, Jan 25 is the final instructor-led session; Wednesday, Jan 27 is the first student-led paper session.</li>
+          <li><strong>Weeks 1–3: instructor-led foundations.</strong> Core concepts, expectations, and how to critically read and present papers. Paper sign-ups open at the first class and are due Friday, Jan 22 at 5 pm ET; students also form project teams. Monday, Jan 25 is the final instructor-led session; Wednesday, Jan 27 is the first student-led paper session.</li>
           <li><strong>Wed Jan 27 – Wed Apr 7: student-led paper sessions</strong> on both Monday and Wednesday, except Wednesday, Mar 3 (midterm project presentations). Students explain the methods, derivations, evidence, and related work; the instructor moderates, adds context or corrections, and synthesizes key lessons. Unfilled slots, although unlikely, will be taught by the instructor or TA.</li>
           <li><strong>Week 13: guest lectures</strong> on multi-agent learning (Laixi Shi) and 3D vision (Zezhou Cheng).</li>
           <li><strong>Readings:</strong> each student-led session assigns exactly two papers, one foundational and one frontier. Presenters study and explain both; everyone else prepares the comparison for discussion.</li>
-          <li><strong>Weekly paper reviews:</strong> every student submits a short critical review of the assigned papers each week. Reviews are mandatory; the lowest three review scores are dropped.</li>
-          <li><strong>Presentations:</strong> one or two students lead each session, and every student presents at least once. Presenters must explicitly compare the two papers rather than deliver two disconnected summaries.</li>
+          <li><strong>Weekly paper reviews:</strong> every student submits a short review of the assigned papers each week, due Friday at 5 pm ET on Gradescope (see the recommended format below). You do not need to submit a review in a week you present. Reviews are otherwise mandatory; the lowest three review scores are dropped.</li>
+          <li><strong>Presentations:</strong> one or two students lead each session, and every student presents at least once. Presenters must explicitly compare the two papers rather than deliver two disconnected summaries. Presentation slots are fixed once sign-ups close. If an emergency forces a change, you may swap only with another presenter who explicitly agrees to the swap; no change is made without that confirmation.</li>
         </ul>
         <h3>Paper session structure (75 minutes)</h3>
         <ol class="course-session-plan">
           {sessionPlan.map(step => <li><span>{step.minutes} min</span><span><strong>{step.part}</strong>{step.detail && <> — {step.detail}</>}</span></li>)}
         </ol>
-        <p class="course-note">This is a suggested allocation, not a rigid slide-by-slide schedule.</p>
+        <p class="course-note">The presentation has a hard stop at 60 minutes; the remaining time is reserved for Q&amp;A and synthesis. The split within the presentation is a suggestion, not a rigid slide-by-slide schedule.</p>
         <h3>Recommended weekly paper review format</h3>
-        <p class="course-text">Reviews are graded for completion only. They are screened, and points are deducted if a review is very short or clearly shows that the papers were not read.</p>
+        <p class="course-text">Reviews are due each Friday at 5 pm ET and are not required in a week you present. They are graded for completion only. They are screened, and points are deducted if a review is very short or clearly shows that the papers were not read.</p>
         <div class="course-table-wrap">
           <table class="course-table">
             <thead><tr><th scope="col">Component</th><th scope="col">What students should address</th></tr></thead>
@@ -286,7 +288,7 @@ const sections = [
 
       <section id="project" class="course-section section-anchor" aria-labelledby="project-heading">
         <h2 id="project-heading">Project</h2>
-        <p class="course-text">All students complete a team research project, normally with 3–4 students per team (two by permission). Every team should state a focused question and a credible baseline, show experimental evidence, and document reproducibility. Negative findings are acceptable if well investigated. Students are expected to demonstrate research-level synthesis, critical analysis, and strong baseline and ablation design. Project code is not a separate programming assignment.</p>
+        <p class="course-text">All students complete a team research project, normally with 3–4 students per team (two by permission). Every team should state a focused question and a credible baseline, show experimental evidence, and document reproducibility. Every project must contribute something new: re-implementing an existing paper is not allowed. Negative findings are acceptable if well investigated. Students are expected to demonstrate research-level synthesis, critical analysis, and strong baseline and ablation design. Project code is not a separate programming assignment.</p>
         <h3>Milestones</h3>
         <div class="course-table-wrap">
           <table class="course-table">
@@ -309,6 +311,9 @@ const sections = [
           <li><strong>Final assessment:</strong> the final project report is the alternative final assessment, due at the course's official final-assessment time (see the <a href={links.calendar} target="_blank" rel="noopener noreferrer">academic calendar</a> and <a href={links.studentFaculty} target="_blank" rel="noopener noreferrer">Student-Faculty Expectations</a>).</li>
         </ul>
 
+        <h3>Attendance</h3>
+        <p class="course-text">Attendance is taken once a week, on either Monday or Wednesday, with a paper sign-in sheet in class. The lowest 20% of weekly attendance records are dropped.</p>
+
         <h3>Academic integrity and AI use</h3>
         <p class="course-text">All work in this course is governed by the <a href={links.honorCode} target="_blank" rel="noopener noreferrer">Georgia Tech Academic Honor Code</a>. The following rules apply to each type of work:</p>
         <ul class="course-list-text">
@@ -328,7 +333,7 @@ const sections = [
         <p class="course-text">Georgia Tech's <a href={links.mentalHealth} target="_blank" rel="noopener noreferrer">Center for Mental Health Care &amp; Resources</a> offers counseling, crisis support, assessment, referrals, and workshops. For urgent support, call the Center at <a href="tel:+14048942575">404-894-2575</a>; after hours, the same number connects you to a counselor. In an immediate emergency, call 911 or Georgia Tech Police at <a href="tel:+14048942500">404-894-2500</a>. The 988 Suicide &amp; Crisis Lifeline is available nationally by call or text at <a href="tel:988">988</a>.</p>
 
         <h3>Subject to change</h3>
-        <p class="course-text">This seminar covers a fast-moving research area, so the reading list and detailed schedule may change to include important new work. Any changes to papers, deadlines, or logistics will be announced on this page and through the course forum. If a draft syllabus or template differs from this page, the published page takes precedence.</p>
+        <p class="course-text">This seminar covers a fast-moving research area, so the reading list and detailed schedule may change to include important new work. Any changes to papers, deadlines, or logistics will be announced on this page and on Canvas. If a draft syllabus or template differs from this page, the published page takes precedence.</p>
       </section>
 
       <section id="acknowledgments" class="course-section section-anchor" aria-labelledby="acknowledgments-heading">
