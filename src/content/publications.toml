@@ -46,11 +46,10 @@ category = "generative-models"
 [feng2026denoising]
 title = "Denoising Blocks, Not Tokens: Efficient Compressed Continuous Diffusion with Branching Token Realization"
 authors = "Xinsong Feng, Peng Du, Zhizhuo Yang, Daniel M. Bikel, Jiayun Wang, Haipeng Chen"
-venue = "arXiv"
-year = 2026
+venue = "ICLR"
+year = 2027
 url = "https://arxiv.org/abs/2610.09311"
 pdf = "https://arxiv.org/pdf/2610.09311"
-preprint = true
 category = "generative-models"
 
 [wang2024pose]
@@ -147,14 +146,22 @@ pdf = "https://arxiv.org/pdf/2609.34279"
 preprint = true
 category = "agentic-systems"
 
+[ko2026refining]
+title = "Refining Problem Specifications via Trace-Level Diagnosis for Reasoning Data Synthesis"
+authors = "Myeongseob Ko, Hoang Anh Just, Cuong Dang, Feiyang Kang, Jihyun Jeong, Jing Shi, Sumiran Singh Thakur, Jiayun Wang, Gyuhak Kim, Ruoxi Jia"
+venue = "ICLR"
+year = 2027
+url = "https://openreview.net/forum?id=HWvcN027fr"
+pdf = "https://openreview.net/pdf?id=HWvcN027fr"
+category = "agentic-systems"
+
 [zhou2026mutually]
 title = "Mutually Adversarial Self-Training with Evolving Data for Unified Multimodal Models"
 authors = "Wentao Zhou, Weijie Gan, Jiayun Wang"
-venue = "arXiv"
-year = 2026
+venue = "ICLR"
+year = 2027
 url = "https://arxiv.org/abs/2609.36224"
 pdf = "https://arxiv.org/pdf/2609.36224"
-preprint = true
 category = "agentic-systems"
 
 [islam2026cacherl]
