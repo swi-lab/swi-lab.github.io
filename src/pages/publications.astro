@@ -18,6 +18,7 @@ const groups = categories
   .map(category => ({ ...category, papers: publications.filter(paper => paper.category === category.id) }))
   .filter(group => group.papers.length > 0);
 const hasEqualContribution = publications.some(paper => paper.authors.includes('*'));
+const hasEqualAdvising = publications.some(paper => paper.authors.includes('†'));
 // Lab members' names are shown in bold in author lists.
 const members = new Set((await getCollection('members')).map(member => member.data.name));
 ---
@@ -45,7 +46,7 @@ const members = new Set((await getCollection('members')).map(member => member.da
                 <div>
                   <h3>{link ? <a href={link} target="_blank" rel="noopener noreferrer">{paper.title}</a> : paper.title}</h3>
                   <p class="publication-authors">
-                    {paper.authors.split(', ').map((author, i) => <>{i > 0 && ', '}{members.has(author.replace(/\*$/, '')) ? <strong>{author}</strong> : author}</>)}
+                    {paper.authors.split(', ').map((author, i) => <>{i > 0 && ', '}{members.has(author.replace(/[*†]+$/, '')) ? <strong>{author}</strong> : author}</>)}
                     {(paper.pdf && paper.pdf !== link || paper.code || paper.project) && <span class="publication-links">
                       {paper.pdf && paper.pdf !== link && <a href={paper.pdf} target="_blank" rel="noopener noreferrer">PDF</a>}
                       {paper.code && <a href={paper.code} target="_blank" rel="noopener noreferrer">Code</a>}
@@ -59,6 +60,7 @@ const members = new Set((await getCollection('members')).map(member => member.da
         </section>
       )) : <p class="publication-empty">Publications will be listed here.</p>}
       {hasEqualContribution && <p class="contribution-note">* Equal contribution.</p>}
+      {hasEqualAdvising && <p class="contribution-note">† Equal advising.</p>}
     </div>
   </div>
 </Base>

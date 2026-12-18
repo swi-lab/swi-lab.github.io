@@ -7,7 +7,7 @@
 # Links (all optional): url = paper landing page, linked from the title; pdf = direct PDF;
 #   code = repository; project = project page.
 # preprint = true only for work not yet published or accepted.
-# Author names ending in * mark equal contribution; lab members (members.toml) are shown in bold.
+# Author names ending in * mark equal contribution and † equal advising; lab members (members.toml) are shown in bold.
 #
 # [key]
 # title = "Paper title"
@@ -45,7 +45,7 @@ category = "generative-models"
 
 [feng2026denoising]
 title = "Denoising Blocks, Not Tokens: Efficient Compressed Continuous Diffusion with Branching Token Realization"
-authors = "Xinsong Feng, Peng Du, Zhizhuo Yang, Daniel M. Bikel, Jiayun Wang, Haipeng Chen"
+authors = "Xinsong Feng, Peng Du, Zhizhuo Yang, Daniel M. Bikel, Jiayun Wang†, Haipeng Chen†"
 venue = "ICLR"
 year = 2027
 url = "https://arxiv.org/abs/2610.09311"
